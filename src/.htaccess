@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    
+    # Exclude actual files and directories
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Route /activities* to backend.php
+    RewriteRule ^activities(/.*)?$ backend.php?route=/activities$1 [QSA,L]
+    
+    # Route /news and /stats to backend.php
+    RewriteRule ^(news|stats)(/.*)?$ backend.php?route=/$1$2 [QSA,L]
+</IfModule>
