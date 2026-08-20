@@ -877,44 +877,8 @@ footer{
     <div class="activities-header reveal">
       <span class="section-label">กิจกรรมและอีเวนต์</span>
       <h2 class="section-title center reveal-title">จัดการกิจกรรม</h2>
-      <p style="text-align: center; color: #a0c4ff; margin-top: 15px; font-size: 14px;">
-        📖 <strong>แสดงผล (Read-Only):</strong> ใช้ phpMyAdmin หรือ API ในการแก้ไข เพิ่ม ลบ กิจกรรม
-      </p>
     </div>
 
-    <!-- Add Activity Form (Hidden - Backend only) -->
-    <div class="add-activity-form reveal" style="max-width: 500px; margin: 0 auto 40px; display: none;">
-      <h3>เพิ่มกิจกรรมใหม่</h3>
-      <form id="addActivityForm">
-        <div class="form-group">
-          <label>ชื่อกิจกรรม *</label>
-          <input type="text" id="actTitle" name="title" required>
-        </div>
-        <div class="form-group">
-          <label>รายละเอียด</label>
-          <textarea id="actDescription" name="description" rows="3"></textarea>
-        </div>
-        <div class="form-group">
-          <label>วันที่จัดกิจกรรม *</label>
-          <input type="date" id="actDate" name="date" required>
-        </div>
-        <div class="form-group">
-          <label>สถานที่</label>
-          <input type="text" id="actLocation" name="location">
-        </div>
-        <div class="form-group">
-          <label>สถานะ</label>
-          <select id="actStatus" name="status">
-            <option value="upcoming">กำลังจะมา (Upcoming)</option>
-            <option value="ongoing">กำลังดำเนิน (Ongoing)</option>
-            <option value="completed">เสร็จสิ้น (Completed)</option>
-            <option value="cancelled">ยกเลิก (Cancelled)</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary">➕ เพิ่มกิจกรรม</button>
-        <div id="formMsg" style="margin-top: 10px; display: none;"></div>
-      </form>
-    </div>
 
     <!-- Activities List -->
     <div class="activities-list reveal">
@@ -927,14 +891,7 @@ footer{
   <style>
     #activities { padding: 80px 0; }
     .activities-header { margin-bottom: 40px; }
-    .add-activity-form {
-      background: linear-gradient(135deg, rgba(30,50,120,0.1) 0%, rgba(0,212,255,0.08) 100%);
-      border: 2px solid rgba(0,212,255,0.3);
-      border-radius: 12px;
-      padding: 30px;
-      backdrop-filter: blur(10px);
-    }
-    .add-activity-form h3 { color: #fff; margin-bottom: 20px; }
+
     .form-group { margin-bottom: 15px; }
     .form-group label { display: block; color: #a0c4ff; font-size: 14px; margin-bottom: 5px; }
     .form-group input,
@@ -990,33 +947,7 @@ footer{
     .activity-location { color: #888; font-size: 13px; margin: 5px 0; }
     .activity-meta { margin: 10px 0 15px; }
 
-    .activity-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 15px;
-    }
-    .activity-actions button {
-      flex: 1;
-      padding: 8px 12px;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.3s ease;
-    }
-    .btn-edit {
-      background: rgba(245,166,35,0.4);
-      color: #f5a623;
-      border: 1px solid #f5a623;
-    }
-    .btn-edit:hover { background: rgba(245,166,35,0.6); }
-    .btn-delete {
-      background: rgba(244,67,54,0.4);
-      color: #f44336;
-      border: 1px solid #f44336;
-    }
-    .btn-delete:hover { background: rgba(244,67,54,0.6); }
+
   </style>
 </section>
 
@@ -1494,170 +1425,6 @@ function htmlEscape(text) {
   return div.innerHTML;
 }
 
-// Add activity form submission (Disabled - use API or phpMyAdmin instead)
-/*
-document.getElementById('addActivityForm').addEventListener('submit', async function(e) {
-  e.preventDefault();
-
-  const formMsg = document.getElementById('formMsg');
-  formMsg.style.display = 'none';
-
-  const actData = {
-    title: document.getElementById('actTitle').value,
-    description: document.getElementById('actDescription').value,
-    date: document.getElementById('actDate').value,
-    location: document.getElementById('actLocation').value,
-    status: document.getElementById('actStatus').value
-  };
-
-  try {
-    const response = await fetch('/activities', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(actData)
-    });
-
-    const result = await response.json();
-    formMsg.style.display = 'block';
-
-    if (result.status === 'success') {
-      formMsg.className = 'success';
-      formMsg.innerHTML = '✅ ' + result.message;
-      this.reset();
-      loadActivities();
-    } else {
-      formMsg.className = 'error';
-      formMsg.innerHTML = '❌ ' + result.message;
-    }
-  } catch (err) {
-    formMsg.style.display = 'block';
-    formMsg.className = 'error';
-    formMsg.innerHTML = '❌ เกิดข้อผิดพลาด กรุณาลองใหม่';
-    console.error('Error adding activity:', err);
-  }
-
-  setTimeout(() => { formMsg.style.display = 'none'; }, 5000);
-});
-*/
-
-// Edit activity (Disabled - use phpMyAdmin or API instead)
-/*
-async function editActivity(id) {
-  const activity = document.querySelector(`[data-id="${id}"]`);
-  const title = activity?.querySelector('.activity-title')?.textContent || '';
-  const description = activity?.querySelector('.activity-desc')?.textContent || '';
-  
-  // Create modal form
-  const modal = document.createElement('div');
-  modal.style.cssText = `
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7); display: flex; align-items: center;
-    justify-content: center; z-index: 10000;
-  `;
-  
-  modal.innerHTML = `
-    <div style="
-      background: linear-gradient(135deg, rgba(30,50,120,0.95) 0%, rgba(0,212,255,0.1) 100%);
-      border: 2px solid rgba(0,212,255,0.5);
-      border-radius: 12px;
-      padding: 30px;
-      max-width: 500px;
-      width: 90%;
-      backdrop-filter: blur(20px);
-      box-shadow: 0 0 40px rgba(0,212,255,0.3);
-    ">
-      <h3 style="color: #fff; margin-bottom: 20px; font-size: 20px;">แก้ไขกิจกรรม</h3>
-      <div class="form-group" style="margin-bottom: 15px;">
-        <label style="color: #a0c4ff; font-size: 14px; display: block; margin-bottom: 5px;">ชื่อกิจกรรม</label>
-        <input type="text" id="editTitle" value="${htmlEscape(title)}" style="
-          width: 100%; padding: 10px; border: 1px solid rgba(0,212,255,0.3);
-          border-radius: 6px; background: rgba(20,30,80,0.6); color: #fff;
-          font-family: inherit;
-        ">
-      </div>
-      <div class="form-group" style="margin-bottom: 20px;">
-        <label style="color: #a0c4ff; font-size: 14px; display: block; margin-bottom: 5px;">รายละเอียด</label>
-        <textarea id="editDescription" style="
-          width: 100%; padding: 10px; border: 1px solid rgba(0,212,255,0.3);
-          border-radius: 6px; background: rgba(20,30,80,0.6); color: #fff;
-          font-family: inherit; rows: 3;
-        " rows="3">${htmlEscape(description)}</textarea>
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
-          flex: 1; padding: 10px; border: 1px solid rgba(200,100,100,0.5);
-          background: rgba(244,67,54,0.2); color: #f44336;
-          border-radius: 6px; cursor: pointer; font-weight: 600;
-        ">❌ ยกเลิก</button>
-        <button onclick="saveEditActivity(${id}, document.getElementById('editTitle').value, document.getElementById('editDescription').value); this.parentElement.parentElement.parentElement.remove()" style="
-          flex: 1; padding: 10px; border: 1px solid rgba(0,212,255,0.5);
-          background: rgba(0,212,255,0.2); color: #00d4ff;
-          border-radius: 6px; cursor: pointer; font-weight: 600;
-        ">✅ บันทึก</button>
-      </div>
-    </div>
-  `;
-  
-  document.body.appendChild(modal);
-  document.getElementById('editTitle').focus();
-}
-*/
-
-// Save edited activity (Disabled - use phpMyAdmin or API instead)
-/*
-async function saveEditActivity(id, title, description) {
-  if (!title.trim()) {
-    alert('❌ กรุณากรอกชื่อกิจกรรม');
-    return;
-  }
-
-  try {
-    const response = await fetch(`/activities/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
-        title: title.trim(),
-        description: description.trim()
-      })
-    });
-
-    const result = await response.json();
-    if (result.status === 'success') {
-      alert('✅ อัปเดตสำเร็จ');
-      loadActivities();
-    } else {
-      alert('❌ ' + result.message);
-    }
-  } catch (err) {
-    alert('❌ เกิดข้อผิดพลาด');
-    console.error('Error editing activity:', err);
-  }
-}
-*/
-
-// Delete activity (Disabled - use phpMyAdmin or API instead)
-/*
-async function deleteActivity(id) {
-  if (!confirm('⚠️ ต้องการลบกิจกรรมนี้หรือ?')) return;
-
-  try {
-    const response = await fetch(`/activities/${id}`, {
-      method: 'DELETE'
-    });
-
-    const result = await response.json();
-    if (result.status === 'success') {
-      alert('✅ ลบสำเร็จ');
-      loadActivities();
-    } else {
-      alert('❌ ' + result.message);
-    }
-  } catch (err) {
-    alert('❌ เกิดข้อผิดพลาด');
-    console.error('Error deleting activity:', err);
-  }
-}
-*/
 
 // Load activities when page loads
 document.addEventListener('DOMContentLoaded', loadActivities);
@@ -1702,5 +1469,3 @@ document.getElementById('contactForm').addEventListener('submit', async function
   }
 });
 </script>
-</body>
-</html>
